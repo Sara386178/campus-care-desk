@@ -2,7 +2,7 @@
 
 [https://github.com/Sara386178/campus-care-desk](https://github.com/Sara386178/campus-care-desk)
 
-Private repository. Access is required to view the source and report.
+Public repository. Anyone can view the source and report.
 
 ## Executive summary
 
