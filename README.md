@@ -33,6 +33,12 @@ This is a local educational prototype, not an official COMSATS support channel. 
 
 Run `npm test` for server-side input validation and status workflow checks. XAMPP MariaDB must be running for database-backed flows. The site can be served locally by Node; it does not need XAMPP Apache.
 
+## Project report
+
+[Open the project management report (PDF)](docs/project-management-report.pdf) · [Editable report](docs/project-management-report.md)
+
+To rebuild the PDF, install the packages in `docs/requirements-report.txt` and run `python docs/generate_report.py` from the project folder.
+
 ## Images and references
 
 CUI campus photography and logo are bundled locally. See `public/assets/ATTRIBUTION.md` for the original official campus image locations and usage note. Research links and feature rationale are on `/sources.html`.

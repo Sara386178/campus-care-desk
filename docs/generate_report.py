@@ -1,7 +1,9 @@
 from html.parser import HTMLParser
+from io import BytesIO
 from pathlib import Path
 import re
 import markdown
+from PIL import Image as PILImage
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.lib.pagesizes import A4
@@ -23,12 +25,12 @@ MUTED = colors.HexColor('#627780')
 PALE = colors.HexColor('#edf3f4')
 
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name='BodyCustom', parent=styles['BodyText'], fontName='Helvetica', fontSize=8.5, leading=12, textColor=INK, spaceAfter=5))
+styles.add(ParagraphStyle(name='BodyCustom', parent=styles['BodyText'], fontName='Helvetica', fontSize=11, leading=16, textColor=INK, spaceAfter=7))
 styles.add(ParagraphStyle(name='H1Custom', parent=styles['Heading1'], fontName='Helvetica-Bold', fontSize=17, leading=21, textColor=NAVY, spaceBefore=12, spaceAfter=7, keepWithNext=True))
 styles.add(ParagraphStyle(name='H2Custom', parent=styles['Heading2'], fontName='Helvetica-Bold', fontSize=12, leading=15, textColor=TEAL, spaceBefore=9, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name='H3Custom', parent=styles['Heading3'], fontName='Helvetica-Bold', fontSize=9.5, leading=12, textColor=NAVY, spaceBefore=7, spaceAfter=3, keepWithNext=True))
 styles.add(ParagraphStyle(name='QuoteCustom', parent=styles['BodyCustom'], fontName='Helvetica-Oblique', textColor=MUTED, leftIndent=10, borderColor=GOLD, borderWidth=0, borderPadding=3, spaceBefore=3, spaceAfter=8))
-styles.add(ParagraphStyle(name='CellCustom', parent=styles['BodyCustom'], fontSize=7.2, leading=9.2, spaceAfter=0))
+styles.add(ParagraphStyle(name='CellCustom', parent=styles['BodyCustom'], fontSize=9, leading=12, spaceAfter=0))
 styles.add(ParagraphStyle(name='CellHeadCustom', parent=styles['CellCustom'], fontName='Helvetica-Bold', textColor=colors.white))
 styles.add(ParagraphStyle(name='ListCustom', parent=styles['BodyCustom'], leftIndent=11, firstLineIndent=-8, spaceAfter=2))
 
@@ -40,9 +42,23 @@ class FlowParser(HTMLParser):
         attrs=dict(attrs)
         if tag=='img':
             src=attrs.get('src','')
-            allowed={'screenshots/home.jpg','screenshots/report.jpg','screenshots/track.jpg','screenshots/staff-desk.jpg'}
-            if src in allowed:
-                screenshot=Image(str(ROOT/'docs'/src),width=170*mm,height=124*mm)
+            base=(ROOT/'docs'/'screenshots').resolve()
+            path=(ROOT/'docs'/src).resolve()
+            if base in path.parents and path.is_file():
+                crop_height={
+                    'home-full.png': 900, 'directory-full.png': 1000,
+                    'request-full.png': 1050, 'research-full.png': 1050,
+                    'overview-full.png': 900, 'report-folder-full.png': 820
+                }
+                with PILImage.open(path) as original:
+                    width,height=original.size
+                    height=min(height,crop_height.get(path.name,height))
+                    cropped=original.crop((0,0,width,height)).convert('RGB')
+                    buffer=BytesIO()
+                    cropped.save(buffer,format='PNG')
+                buffer.seek(0)
+                scale=min(170*mm/width,112*mm/height)
+                screenshot=Image(buffer,width=width*scale,height=height*scale,hAlign='CENTER')
                 caption=Paragraph(attrs.get('alt','Website screenshot'),ParagraphStyle('FigureCaption',parent=styles['BodyCustom'],fontName='Helvetica-Oblique',fontSize=7.5,textColor=MUTED,alignment=TA_CENTER,spaceBefore=3,spaceAfter=5))
                 self.story.extend([Spacer(1,3*mm),KeepTogether([screenshot,caption]),Spacer(1,5*mm)])
         elif tag in ('h1','h2','h3','p','li','blockquote','td','th'):
@@ -76,12 +92,24 @@ class FlowParser(HTMLParser):
                 columns=len(self.rows[0])
                 width_map={
                     2:[43,127],
-                    3:[18,87,65],
-                    4:[14,34,58,64],
-                    5:[27,36,36,36,35],
-                    6:[10,43,20,31,17,49],
-                    7:[8,28,12,12,14,42,54]
+                    3:[22,88,60],
+                    4:[24,39,49,58],
+                    5:[50,27,27,35,31],
+                    6:[12,47,22,30,20,39],
+                    7:[16,31,20,17,20,34,32]
                 }
+                headings=[cell.getPlainText().strip().lower() for cell in self.rows[0]]
+                if headings[0]=='stakeholder': width_map[4]=[36,49,25,60]
+                elif headings[0]=='closure item': width_map[3]=[36,77,57]
+                elif headings[0]=='review item': width_map[3]=[40,70,60]
+                elif headings[0]=='audience': width_map[5]=[29,48,41,27,25]
+                elif headings[0]=='evidence id': width_map[4]=[20,50,45,55]
+                elif headings[0]=='id' and 'acceptance criterion' in headings: width_map[3]=[16,90,64]
+                elif headings[0]=='id' and 'requirement' in headings: width_map[3]=[15,130,25]
+                elif headings[0]=='id' and 'type' in headings: width_map[4]=[15,33,59,63]
+                elif headings[0]=='risk / quality issue': width_map[5]=[59,18,18,17,58]
+                elif headings[0]=='work package': width_map[5]=[56,28,26,33,27]
+                elif headings[0]=='date/time': width_map[7]=[21,20,23,22,21,32,31]
                 widths=[value*mm for value in width_map[columns]] if columns in width_map else None
                 tbl=Table(self.rows,colWidths=widths,repeatRows=1,hAlign='LEFT')
                 tbl.setStyle(TableStyle([
@@ -99,6 +127,7 @@ class FlowParser(HTMLParser):
                 elif tag=='h3': sty=styles['H3Custom']
                 elif tag=='li': sty=styles['ListCustom']; raw='- '+raw
                 elif tag=='blockquote': sty=styles['QuoteCustom']
+                elif re.fullmatch(r'<b>[^<]+</b>',raw): sty=styles['H3Custom']
                 else: sty=styles['BodyCustom']
                 self.story.append(Paragraph(raw,sty))
             if tag=='blockquote': self.quote=False
@@ -142,7 +171,7 @@ details=[('PREPARED BY','Saira Raza'),('REGISTRATION NO.','FA23-BSE-043'),('SECT
 rows=[[Paragraph(label,cover_label),Paragraph(value,cover_value)] for label,value in details]
 cover=Table(rows,colWidths=[47*mm,123*mm],rowHeights=[9*mm]*len(rows),hAlign='LEFT')
 cover.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),PALE),('ROWBACKGROUNDS',(0,0),(-1,-1),[PALE,colors.white]),('LINEBELOW',(0,0),(-1,-1),.35,colors.HexColor('#d7e1e3')),('BOX',(0,0),(-1,-1),.6,colors.HexColor('#d7e1e3')),('LINEBEFORE',(0,0),(0,-1),3,GOLD),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),8)]))
-story.extend([cover,Spacer(1,9*mm),Paragraph('THREE MODULES&nbsp;&nbsp; · &nbsp;&nbsp;TWO ROLES&nbsp;&nbsp; · &nbsp;&nbsp;ONE LOCAL DATABASE&nbsp;&nbsp; · &nbsp;&nbsp;ONE APPLICATION TABLE',ParagraphStyle('CoverMeta',fontName='Helvetica-Bold',fontSize=7.5,textColor=TEAL)),PageBreak()])
+story.extend([cover,Spacer(1,9*mm),Paragraph('THREE MODULES&nbsp;&nbsp; · &nbsp;&nbsp;TWO ROLES&nbsp;&nbsp; · &nbsp;&nbsp;ONE LOCAL DATABASE&nbsp;&nbsp; · &nbsp;&nbsp;TWO TABLES',ParagraphStyle('CoverMeta',fontName='Helvetica-Bold',fontSize=7.5,textColor=TEAL)),PageBreak()])
 story.extend(body)
 doc=SimpleDocTemplate(str(OUTPUT),pagesize=A4,rightMargin=20*mm,leftMargin=20*mm,topMargin=23*mm,bottomMargin=21*mm,title='Campus Care Desk — Project Management Plan and Closure Report',author='Saira Raza · FA23-BSE-043',subject='Software Project Management (CSE-494)')
 doc.build(story,onFirstPage=draw_chrome,onLaterPages=draw_chrome)
