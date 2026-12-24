@@ -13,6 +13,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, 
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 from reportlab.lib.utils import ImageReader
+from report_flows import ProcessDiagram
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs' / 'project-management-report.md'
@@ -30,7 +31,7 @@ styles.add(ParagraphStyle(name='H1Custom', parent=styles['Heading1'], fontName='
 styles.add(ParagraphStyle(name='H2Custom', parent=styles['Heading2'], fontName='Helvetica-Bold', fontSize=12, leading=15, textColor=TEAL, spaceBefore=9, spaceAfter=5, keepWithNext=True))
 styles.add(ParagraphStyle(name='H3Custom', parent=styles['Heading3'], fontName='Helvetica-Bold', fontSize=9.5, leading=12, textColor=NAVY, spaceBefore=7, spaceAfter=3, keepWithNext=True))
 styles.add(ParagraphStyle(name='QuoteCustom', parent=styles['BodyCustom'], fontName='Helvetica-Oblique', textColor=MUTED, leftIndent=10, borderColor=GOLD, borderWidth=0, borderPadding=3, spaceBefore=3, spaceAfter=8))
-styles.add(ParagraphStyle(name='CellCustom', parent=styles['BodyCustom'], fontSize=9, leading=12, spaceAfter=0))
+styles.add(ParagraphStyle(name='CellCustom', parent=styles['BodyCustom'], fontSize=10, leading=14, spaceAfter=0))
 styles.add(ParagraphStyle(name='CellHeadCustom', parent=styles['CellCustom'], fontName='Helvetica-Bold', textColor=colors.white))
 styles.add(ParagraphStyle(name='ListCustom', parent=styles['BodyCustom'], leftIndent=11, firstLineIndent=-8, spaceAfter=2))
 
@@ -40,7 +41,11 @@ class FlowParser(HTMLParser):
         self.story=[]; self.kind=None; self.buf=[]; self.rows=[]; self.row=None; self.in_table=False; self.quote=False
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
-        if tag=='img':
+        if tag=='div' and 'data-flow' in attrs:
+            self.story.extend([Spacer(1,3*mm),ProcessDiagram(attrs['data-flow']),Spacer(1,3*mm)])
+        elif tag=='div' and 'data-page-break' in attrs:
+            self.story.append(PageBreak())
+        elif tag=='img':
             src=attrs.get('src','')
             base=(ROOT/'docs'/'screenshots').resolve()
             path=(ROOT/'docs'/src).resolve()
@@ -57,10 +62,10 @@ class FlowParser(HTMLParser):
                     buffer=BytesIO()
                     cropped.save(buffer,format='PNG')
                 buffer.seek(0)
-                scale=min(170*mm/width,112*mm/height)
+                scale=min(170*mm/width,100*mm/height)
                 screenshot=Image(buffer,width=width*scale,height=height*scale,hAlign='CENTER')
                 caption=Paragraph(attrs.get('alt','Website screenshot'),ParagraphStyle('FigureCaption',parent=styles['BodyCustom'],fontName='Helvetica-Oblique',fontSize=7.5,textColor=MUTED,alignment=TA_CENTER,spaceBefore=3,spaceAfter=5))
-                self.story.extend([Spacer(1,3*mm),KeepTogether([screenshot,caption]),Spacer(1,5*mm)])
+                self.story.append(KeepTogether([Spacer(1,3*mm),screenshot,caption,Spacer(1,3*mm)]))
         elif tag in ('h1','h2','h3','p','li','blockquote','td','th'):
             if tag=='blockquote': self.quote=True
             if tag in ('td','th'):
@@ -95,7 +100,7 @@ class FlowParser(HTMLParser):
                     3:[22,88,60],
                     4:[24,39,49,58],
                     5:[50,27,27,35,31],
-                    6:[12,47,22,30,20,39],
+                    6:[10,46,25,27,20,42],
                     7:[16,31,20,17,20,34,32]
                 }
                 headings=[cell.getPlainText().strip().lower() for cell in self.rows[0]]
@@ -116,7 +121,7 @@ class FlowParser(HTMLParser):
                     ('BACKGROUND',(0,0),(-1,0),NAVY),('TEXTCOLOR',(0,0),(-1,0),colors.white),
                     ('BACKGROUND',(0,1),(-1,-1),colors.white),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PALE]),
                     ('GRID',(0,0),(-1,-1),0.35,colors.HexColor('#d7e1e3')),('VALIGN',(0,0),(-1,-1),'TOP'),
-                    ('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
+                    ('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
                 self.story.extend([Spacer(1,3),tbl,Spacer(1,7)])
             self.in_table=False
         elif tag in ('h1','h2','h3','p','li','blockquote') and self.kind==tag:
