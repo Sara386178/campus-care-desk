@@ -1,3 +1,9 @@
+## GitHub Repository
+
+[https://github.com/Sara386178/campus-care-desk](https://github.com/Sara386178/campus-care-desk)
+
+Private repository. Access is required to view the source and report.
+
 ## Executive summary
 
 | Area | Summary |
@@ -5,8 +11,6 @@
 | Product | Local student support directory, request tracking and staff workspace |
 | Data | XAMPP MariaDB, with complaints and case notes tables |
 | Delivery | Three-day baseline; actual results require a dated team record |
-| Repository | [Private GitHub repository](https://github.com/Sara386178/campus-care-desk) |
-| Report | [PDF in repository](https://github.com/Sara386178/campus-care-desk/blob/main/docs/project-management-report.pdf) |
 
 ### Acceptance criteria
 
@@ -23,10 +27,13 @@
 
 <div data-page-break="true"></div>
 
-## 1. Project introduction and initiation
+## Chapter 1. Project introduction and initiation
 
+Project initiation establishes the problem, the intended users and the limits of the proposed solution. The charter provides a shared basis for reviewing the work before implementation begins.
 
-### Initiation decisions
+### 1.1 Initiation decisions
+
+The initiation decisions establish what the team will demonstrate and which decisions need instructor review. The charter should name the intended users and describe the evidence that will show the workflow is complete.
 
 | Focus | Review point |
 |---|---|
@@ -38,7 +45,9 @@
 
 <div data-flow="1"></div>
 
-### Background and problem statement
+### 1.2 Background and problem statement
+
+Students may need help with registration, academic guidance, financial questions or a campus facility. Informal messages can reach the wrong office or leave the student uncertain about progress.
 
 | Review item | Evidence to prepare | Decision to record |
 |---|---|---|
@@ -47,7 +56,9 @@
 | Constraints | Course brief and environment assumptions | Record unresolved constraints |
 | Acceptance | Requirement identifiers and demonstration plan | Agree what counts as completion |
 
-### Objectives and justification
+### 1.3 Objectives and justification
+
+The objectives connect the proposed service to observable actions. During the demonstration, the team can follow one request from the homepage through submission, staff review and the student-facing update.
 
 | Objective | Demonstration |
 |---|---|
@@ -55,14 +66,13 @@
 | Submit and follow up | Save a request and use its reference to view progress. |
 | Coordinate staff work | Review the request and record a student-facing update. |
 
-
 ![Student Support homepage and campus pathways](screenshots/website/home-full.png)
-
 
 <div data-page-break="true"></div>
 
+### 1.4 Responsibility and approval
 
-### Responsibility and approval
+The project manager coordinates the plan and keeps decisions visible. Other functions may be shared by students, provided each deliverable has an identified owner and a reviewer.
 
 | Focus | Review point |
 |---|---|
@@ -72,7 +82,9 @@
 | Reviewer | Check acceptance evidence and record unresolved decisions. |
 | Approval record | Enter the actual reviewer, review date and agreed scope in the team log. |
 
-### Project charter
+### 1.5 Project charter
+
+The charter summarizes the purpose, constraints and expected outcome in one place. It provides a reference when the team considers a change to the agreed delivery boundary.
 
 | Charter item | Definition |
 |---|---|
@@ -87,7 +99,9 @@
 | Constraints | No AI feature or API, no cloud, external API, payment, or third-party automation; student demonstration required |
 | Success measure | Acceptance criteria AC-1 to AC-8 pass and the team can explain and demonstrate the work |
 
-### Team composition and responsibilities
+### 1.6 Team composition and responsibilities
+
+The team should assign these functions to actual members before work starts. A small team may combine responsibilities while keeping review and handover activities explicit.
 
 | Function | Main responsibilities | Assigned member |
 |---|---|---|
@@ -98,10 +112,13 @@
 
 <div data-page-break="true"></div>
 
-## 2. Project scope management
+## Chapter 2. Project scope management
 
+Scope management defines the deliverables and the boundaries of the three-day exercise. Requirements connect the student and staff journeys to observable acceptance evidence.
 
-### Scope decisions
+### 2.1 Scope decisions
+
+The scope is grouped into three modules so the team can estimate and review work consistently. The two roles share a local database and interact with different views of each request.
 
 | Focus | Review point |
 |---|---|
@@ -113,7 +130,9 @@
 
 <div data-flow="2"></div>
 
-### Scope statement
+### 2.2 Scope statement
+
+The product offers a support directory, accepts student requests across the listed categories, issues a tracking reference, shows student-facing progress to the reference holder, and lets authorized staff review, route and update requests. It is a local instructional application with no institutional integration.
 
 | Requirement | Review location | Evidence to collect |
 |---|---|---|
@@ -123,7 +142,9 @@
 | Review the queue | Staff workspace | Filter and routing demonstration |
 | Retain case context | Staff notes | Recorded review of the intended audience |
 
-### Functional requirements
+### 2.3 Functional requirements
+
+The functional requirements describe the behavior expected from the application. Each requirement can be checked through a visible screen, a saved record or a documented test.
 
 | ID | Requirement | Priority |
 |---|---|---|
@@ -134,18 +155,15 @@
 | FR-5 | List, filter, route and update requests, including student-facing updates and separate staff notes | Must |
 | FR-6 | Summarize stored requests by status and category for the staff workspace | Must |
 
-
 ![Campus support directory and office pathways](screenshots/website/directory-full.png)
-
-
 
 ![Student support request form](screenshots/website/request-full.png)
 
-
 <div data-page-break="true"></div>
 
+### 2.4 Change impact review
 
-### Change impact review
+A change can affect several parts of the workflow. Before approval, review the interface, stored information, testing effort and schedule, then record the decision.
 
 | Focus | Review point |
 |---|---|
@@ -155,7 +173,9 @@
 | New integration | Review the local-only constraint before approval. |
 | Decision | Record the request, impact, decision maker and date. |
 
-### In scope / out of scope
+### 2.5 In scope / out of scope
+
+The current build includes a support directory and staff routing and notes. Compare these additions with the original facility-report baseline during the scope review.
 
 | In scope | Out of scope |
 |---|---|
@@ -165,7 +185,9 @@
 | Counts by status and facility | GIS maps, public analytics dashboard, export/report builder |
 | Local XAMPP MariaDB persistence | Cloud hosting, external services, integrations, payment |
 
-### Explicit limitation compliance
+### 2.6 Explicit limitation compliance
+
+The examination brief sets limits on modules, roles, storage and delivery time. The mapping below records how the proposed design addresses each constraint and where the team must provide evidence.
 
 | Brief limitation | Project choice |
 |---|---|
@@ -184,10 +206,13 @@
 
 <div data-page-break="true"></div>
 
-## 3. Project time management
+## Chapter 3. Project time management
 
+Time management organizes the work into a three-day baseline. Dependencies determine when integration can begin, and the team should record actual progress as work is completed.
 
-### Schedule control points
+### 3.1 Schedule control points
+
+The control points give the team a daily review rhythm. The first persistent submission is an important dependency for tracking and staff integration.
 
 | Focus | Review point |
 |---|---|
@@ -199,7 +224,9 @@
 
 <div data-flow="3"></div>
 
-### Three-day schedule baseline
+### 3.2 Three-day schedule baseline
+
+A unlocks planning and setup; C must precede database/UI work; D unlocks all live data workflows; I depends on all implementation; J and K close the timebox. Estimated focused effort is about 20 hours across a three-day elapsed window.
 
 | ID | Activity | Dependency | Primary resource | Duration | Planned window |
 |---|---|---|---|---:|---|
@@ -236,8 +263,9 @@
 
 <div data-page-break="true"></div>
 
+### 3.3 Schedule response guide
 
-### Schedule response guide
+When a dependency slips, the team should inspect the remaining work and identify tasks that can proceed independently. Record the owner and revised forecast before communicating the change.
 
 | Focus | Review point |
 |---|---|
@@ -247,7 +275,9 @@
 | Progress | Compare accepted outputs with the baseline at each daily review. |
 | Evidence | Use dated task records and commits for actual completion times. |
 
-### Planned vs. actual progress record
+### 3.4 Planned vs. actual progress record
+
+This is a proposed course schedule, not proof that this implementation was developed across three full calendar days. Enter actual dates, durations, blockers, and evidence from the team's own work before claiming schedule compliance.
 
 | Day / work package | Planned result | Actual result to verify | Evidence to attach |
 |---|---|---|---|
@@ -257,10 +287,13 @@
 
 <div data-page-break="true"></div>
 
-## 4. Project cost management
+## Chapter 4. Project cost management
 
+Cost management estimates the effort and resources required for the project. The figures below are illustrative planning values in Pakistani rupees and should be replaced with actual records where available.
 
-### Budget assumptions
+### 4.1 Budget assumptions
+
+The budget combines estimated labour and a small equipment allocation. The figures represent an illustrative value of resources and should be reviewed against the team’s actual costs.
 
 | Focus | Review point |
 |---|---|
@@ -272,7 +305,9 @@
 
 <div data-flow="4"></div>
 
-### Budget estimate
+### 4.2 Budget estimate
+
+The following is an illustrative opportunity-cost estimate in Pakistani rupees, not an invoice or claim of actual spend. Existing devices and open-source software have no new cash purchase cost.
 
 | Cost item | Basis | Estimate (PKR) |
 |---|---|---:|
@@ -303,8 +338,9 @@
 
 <div data-page-break="true"></div>
 
+### 4.3 Interpreting the forecast
 
-### Interpreting the forecast
+Forecast indicators help the project manager interpret differences between planned and accepted work. Any response should consider the cause of the variance and the time remaining.
 
 | Focus | Review point |
 |---|---|
@@ -314,7 +350,9 @@
 | Response | Review remaining effort and identify the cause of variance. |
 | Approval | Record reserve use and the person authorizing it. |
 
-### Earned Value Management example
+### 4.4 Earned Value Management example
+
+Illustrative check at the end of Day 2: planned work is 70% complete and actual accepted scope is 60% complete. Actual effort cost is estimated at PKR 19,500.
 
 | Measure | Calculation | Value |
 |---|---|---:|
@@ -327,10 +365,13 @@
 
 <div data-page-break="true"></div>
 
-## 5. Project quality management
+## Chapter 5. Project quality management
 
+Quality management connects the acceptance criteria to checks of the interface and stored records. Each test should record the expected result, the observed result and any follow-up work.
 
-### Quality expectations
+### 5.1 Quality expectations
+
+Quality expectations cover the student journey, the staff workflow and the consistency of stored information. Reviewers should agree on the evidence required for each acceptance criterion.
 
 | Focus | Review point |
 |---|---|
@@ -342,11 +383,11 @@
 
 <div data-flow="5"></div>
 
-### Quality standards and assurance
+### 5.2 Quality standards and assurance
 
+Quality goals are: every accepted report is persisted once; invalid input is rejected server-side with a useful explanation; an unauthorized request cannot read or change staff data; public tracking never returns reporter contact details; summary counts agree with the database; responsive layouts do not hide actions; and the app starts only against local XAMPP MariaDB.
 
 ![Website tracking page](screenshots/website/tracking-full.png)
-
 
 | Check | Expected evidence | Result field |
 |---|---|---|
@@ -366,8 +407,9 @@
 
 <div data-page-break="true"></div>
 
+### 5.3 Review outcomes
 
-### Review outcomes
+A review result should identify what was observed and whether it met the expected outcome. Failed checks remain open until the correction has been reviewed.
 
 | Focus | Review point |
 |---|---|
@@ -377,7 +419,11 @@
 | Regression | Review related submission, tracking and staff paths. |
 | Sign-off | Leave unexecuted cases pending until the team runs them. |
 
-### Quality control and test cases
+### 5.4 Quality control and test cases
+
+The test cases cover valid requests, invalid input, staff access, summaries and local database availability. Record the actual result and date when each case is executed.
+
+`tests/validation.test.js` contains automated tests for valid trimming, negative field validation, and the allowed workflow statuses. A full local HTTP/database demonstration should also be run on the handoff machine.
 
 | ID | Type | Steps / input | Expected result |
 |---|---|---|---|
@@ -387,7 +433,9 @@
 | TC-04 | Summary consistency | Submit a report and compare summary counters by status/category with database query | Counts match stored rows |
 | TC-05 | Resilience | Stop XAMPP MySQL and request health endpoint | HTTP 503 with local-server guidance; no crash or stack trace exposed |
 
-### Prioritization matrix
+### 5.5 Prioritization matrix
+
+The highest item is scope growth: freeze nonessential changes and preserve the fix window. Database startup is the highest technical severity and should be checked before UI integration.
 
 | Risk / quality issue | Prob. | Impact | Score | Action |
 |---|---:|---:|---:|---|
@@ -399,10 +447,13 @@
 
 <div data-page-break="true"></div>
 
-## 6. Project risk management
+## Chapter 6. Project risk management
 
+Risk management identifies uncertain events that could affect delivery. The register gives each risk an owner, a response and a trigger for review.
 
-### Risk handling guide
+### 6.1 Risk handling guide
+
+Risk identification begins with events that could affect the three-day plan. Probability and impact scores give the team a consistent way to decide which responses need attention first.
 
 | Focus | Review point |
 |---|---|
@@ -416,8 +467,9 @@
 
 <div data-page-break="true"></div>
 
+### 6.2 Risk and issue decisions
 
-### Risk and issue decisions
+A risk may occur in the future, while an issue requires action because it has already occurred. The response guide identifies triggers and follow-up decisions for both situations.
 
 | Focus | Review point |
 |---|---|
@@ -427,7 +479,9 @@
 | Expected cost | Multiply likelihood by estimated cost for the example scenario. |
 | Escalation | Refer changes to the baseline to the project manager. |
 
-### Risk register
+### 6.3 Risk register
+
+The register should distinguish a risk from an issue. A risk is an uncertain event that may affect the work.
 
 | ID | Risk | Probability | Impact | Exposure | Response / owner | Trigger and monitoring |
 |---|---|---:|---:|---:|---|---|
@@ -455,10 +509,13 @@
 
 <div data-page-break="true"></div>
 
-## 7. Project human resource management
+## Chapter 7. Project human resource management
 
+Human resource management clarifies responsibility for each deliverable. The roles below describe functions that may be shared across the actual student team.
 
-### Role coordination
+### 7.1 Role coordination
+
+Clear ownership helps the team coordinate work across interface, data and review activities. Each function should have an actual assigned student before the schedule is baselined.
 
 | Focus | Review point |
 |---|---|
@@ -472,8 +529,9 @@
 
 <div data-page-break="true"></div>
 
+### 7.2 Handover checks
 
-### Handover checks
+Handover materials should allow the next reviewer to understand the deliverable and repeat the relevant checks. Record outstanding questions alongside the materials.
 
 | Focus | Review point |
 |---|---|
@@ -483,7 +541,9 @@
 | Testing | Transfer cases, observed results and unresolved issues. |
 | Review | Confirm that the receiving owner can explain the deliverable. |
 
-### RACI matrix
+### 7.3 RACI matrix
+
+The matrix assigns one accountable owner to each work package. A student may perform more than one function, but the team should still identify who accepts the output and who provides review.
 
 | Work package | PM / analyst | UI developer | Backend developer | QA / docs |
 |---|---|---|---|---|
@@ -494,9 +554,7 @@
 | Report, evidence and demo | A | C | C | R |
 | Change approval | A/R | C | C | I |
 
-
 ![Staff workspace sign-in](screenshots/website/staff-signin-full.png)
-
 
 | Deliverable | Owner function | Handover material |
 |---|---|---|
@@ -508,10 +566,13 @@
 
 <div data-page-break="true"></div>
 
-## 8. Project communications management
+## Chapter 8. Project communications management
 
+Communication planning identifies who needs information, when it should be shared and how decisions will be recorded. Short updates help the team resolve blockers during the timebox.
 
-### Communication rules
+### 8.1 Communication rules
+
+A communication routine keeps the team aware of progress and decisions. Short updates can link to detailed evidence when a reviewer needs to investigate further.
 
 | Focus | Review point |
 |---|---|
@@ -525,8 +586,9 @@
 
 <div data-page-break="true"></div>
 
+### 8.2 Escalation guide
 
-### Escalation guide
+Escalation is appropriate when a blocker threatens the schedule or a decision exceeds the team’s authority. The request should state the impact, owner and decision deadline.
 
 | Focus | Review point |
 |---|---|
@@ -536,7 +598,9 @@
 | Review request | Specify the decision needed and its deadline. |
 | Follow-up | Record the response and communicate revised actions. |
 
-### Stakeholders and communication plan
+### 8.3 Stakeholders and communication plan
+
+The communication plan should identify the audience, decision needed and evidence to share. A daily team update can name completed work, the next dependency and any blocker.
 
 | Audience | Information | Channel / format | Frequency | Owner |
 |---|---|---|---|---|
@@ -546,9 +610,7 @@
 | Student users | How to submit and protect tracking code | App copy and live demo | At demonstration | UX lead |
 | Evaluator | Acceptance evidence, test results, closure | Demonstration and report | Final review | PM / QA |
 
-
 ![GitHub repository overview and project folders](screenshots/github/overview-full.png)
-
 
 | Field | Example entry |
 |---|---|
@@ -560,10 +622,13 @@
 
 <div data-page-break="true"></div>
 
-## 9. Project stakeholder management
+## Chapter 9. Project stakeholder management
 
+Stakeholder management considers the needs and influence of the people involved in the project. Engagement should support timely decisions and useful feedback on the demonstration.
 
-### Engagement choices
+### 9.1 Engagement choices
+
+Stakeholders have different expectations of the prototype. Engagement should focus on the decisions or feedback each person can provide during the exercise.
 
 | Focus | Review point |
 |---|---|
@@ -575,7 +640,9 @@
 
 <div data-flow="9"></div>
 
-### Stakeholder register
+### 9.2 Stakeholder register
+
+The instructor evaluates the relationship between the brief, the working product and the management evidence. Students need a clear route to the relevant support information and a way to understand the progress of a request.
 
 | Stakeholder | Interest / need | Influence | Engagement approach |
 |---|---|---|---|
@@ -594,8 +661,9 @@
 
 <div data-page-break="true"></div>
 
+### 9.3 Feedback handling
 
-### Feedback handling
+Feedback should be recorded with its source and the affected deliverable. The team can then assess the impact and communicate the decision to the person who raised it.
 
 | Focus | Review point |
 |---|---|
@@ -605,7 +673,9 @@
 | Decide | Assign an owner to an approved change or record the reason for deferral. |
 | Close | Share the outcome with the stakeholder who raised it. |
 
-### Power / interest analysis
+### 9.4 Power / interest analysis
+
+Engagement is monitored by checking whether requirements are clear, decisions are timely, and demo feedback maps to a logged change. A new request is not automatically in scope; it follows integrated change control.
 
 |  | Low interest | High interest |
 |---|---|---|
@@ -614,10 +684,13 @@
 
 <div data-page-break="true"></div>
 
-## 10. Project procurement management
+## Chapter 10. Project procurement management
 
+Procurement planning checks whether existing resources can support the local demonstration. The current plan uses available equipment and software, with any new purchase subject to review.
 
-### Resource selection
+### 10.1 Resource selection
+
+Resource selection begins with the equipment and software already available. Confirm that the chosen computer can run the application and the local database during the demonstration.
 
 | Focus | Review point |
 |---|---|
@@ -629,13 +702,17 @@
 
 <div data-flow="10"></div>
 
-### Local database evidence
+### 10.2 Local database evidence
+
+The database screenshots show the local XAMPP environment and the project schema. The team should verify availability on the computer selected for the demonstration.
 
 ![XAMPP MariaDB server overview](screenshots/xampp/server-overview.png)
 
 ![campus_care database structure in phpMyAdmin](screenshots/xampp/campus-care-structure.png)
 
-### Procurement decision
+### 10.3 Procurement decision
+
+No purchase is planned. The team uses an existing Windows computer, Node.js, an editor, and XAMPP.
 
 | Item | Decision basis | Evidence |
 |---|---|---|
@@ -646,8 +723,9 @@
 
 <div data-page-break="true"></div>
 
+### 10.4 Procurement decision guide
 
-### Procurement decision guide
+A procurement decision should consider the required capability, availability and cost. Record the responsible person and approval for any proposed purchase.
 
 | Focus | Review point |
 |---|---|
@@ -657,7 +735,9 @@
 | Selection | Compare suitability, local compatibility, cost and usage rights. |
 | Approval | Record the decision and responsible person. |
 
-### Procurement plan and selection criteria if a gap arises
+### 10.5 Procurement plan and selection criteria if a gap arises
+
+No vendor is engaged and there is no purchase order. Any future procurement needs instructor approval and an evaluation of cost, license, compatibility, support, and lead time.
 
 | Item | Current source | Buy? | If unavailable, selection criteria |
 |---|---|---|---|
@@ -668,10 +748,13 @@
 
 <div data-page-break="true"></div>
 
-## 11. Agile project management
+## Chapter 11. Agile project management
 
+The team uses a Kanban board to make work visible and review small deliverables. The three-day baseline sets the delivery boundary while the board helps the team adjust task order.
 
-### Board policies
+### 11.1 Board policies
+
+The board makes the state of each work item visible. Movement between columns should reflect an agreed review condition and a clear owner.
 
 | Focus | Review point |
 |---|---|
@@ -683,7 +766,9 @@
 
 <div data-flow="11"></div>
 
-### Chosen approach: Kanban
+### 11.2 Chosen approach: Kanban
+
+Kanban is suitable because the work is small, urgent, and split across a few dependent work items rather than a long product backlog. The board uses Backlog → Ready → In progress → Review/Test → Done.
 
 | Item | Current state | Next action |
 |---|---|---|
@@ -695,8 +780,9 @@
 
 <div data-page-break="true"></div>
 
+### 11.3 Three-day adaptation
 
-### Three-day adaptation
+The team can adapt the order of ready tasks as dependencies change. Protect the final review window and record any decision that changes the baseline.
 
 | Focus | Review point |
 |---|---|
@@ -706,7 +792,9 @@
 | Uncertainty | Split unclear work into a short investigation and a deliverable. |
 | Change | Reorder ready work within the agreed scope and timebox. |
 
-### Three-day task board
+### 11.4 Three-day task board
+
+The task board maps the main deliverables to the three-day plan. Its entries are proposed work items and should be updated with actual progress during the exercise.
 
 | Backlog | Day 1 | Day 2 | Day 3 |
 |---|---|---|---|
@@ -719,10 +807,13 @@
 
 <div data-page-break="true"></div>
 
-## 12. Execution, monitoring, and closing
+## Chapter 12. Execution, monitoring, and closing
 
+Execution and monitoring compare completed work with the approved plan. Closure brings together the reviewed version, test evidence, open actions and handover materials.
 
-### Integrated review
+### 12.1 Integrated review
+
+Integrated review considers how a change affects the complete delivery plan. Record the request, assess its impact and communicate the decision to the affected owners.
 
 | Focus | Review point |
 |---|---|
@@ -734,15 +825,13 @@
 
 <div data-flow="12"></div>
 
-### Execution and integrated change control
+### 12.2 Execution and integrated change control
 
+The team sets up local MariaDB and environment configuration first, then builds each user path against the same schema and acceptance criteria. Changes are logged with requestor, reason, options, scope-cap impact, time/cost/quality effect, decision maker, and approval.
 
 ![GitHub documentation folder showing the report](screenshots/github/report-folder-full.png)
 
-
-
 ![Website research and sources page](screenshots/website/research-full.png)
-
 
 | Request | Impact to review | Decision field |
 |---|---|---|
@@ -760,8 +849,9 @@
 
 <div data-page-break="true"></div>
 
+### 12.3 Handover checklist
 
-### Handover checklist
+The closure checklist identifies the materials and observations needed for handover. Record the reviewed version and assign owners to any remaining actions.
 
 | Focus | Review point |
 |---|---|
@@ -771,7 +861,9 @@
 | Documents | Confirm the editable source, PDF, setup guide and screenshots. |
 | Open items | Assign remaining actions and obtain the actual review decision. |
 
-### Actual progress and test evidence
+### 12.4 Actual progress and test evidence
+
+Do not mark a planned activity complete solely because its code exists. During the handoff demonstration, record the actual date/time, tester, commit or source version, test result, and screenshot.
 
 | Evidence ID | Workflow | Actual result | Record before submission |
 |---|---|---|---|
@@ -781,11 +873,12 @@
 | E-04 | Admin updates a report and summary changes | Pending team-run evidence | Before/after status, count, screenshot |
 | E-05 | Invalid fields rejected | Automated validation tests are included; run and record `npm test` | Console output, date |
 
-### Student progress record template
+### 12.5 Student progress record template
+
+The progress record provides space for dated work entries, actual durations and decisions. Complete it from the team’s own activities and retain links to supporting evidence.
 
 | Date/time | Owner | Task | Planned duration | Actual duration | Blocker / decision | Evidence link / initials |
 |---|---|---|---:|---:|---|---|
 | [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
 | [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
 | [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
-
