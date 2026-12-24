@@ -872,13 +872,3 @@ Do not mark a planned activity complete solely because its code exists. During t
 | E-03 | Wrong admin password and unauthenticated queue are refused | Pending team-run evidence | HTTP result, screenshot or test log |
 | E-04 | Admin updates a report and summary changes | Pending team-run evidence | Before/after status, count, screenshot |
 | E-05 | Invalid fields rejected | Automated validation tests are included; run and record `npm test` | Console output, date |
-
-### 12.5 Student progress record template
-
-The progress record provides space for dated work entries, actual durations and decisions. Complete it from the team’s own activities and retain links to supporting evidence.
-
-| Date/time | Owner | Task | Planned duration | Actual duration | Blocker / decision | Evidence link / initials |
-|---|---|---|---:|---:|---|---|
-| [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
-| [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
-| [enter] | [enter] | [enter] | [h] | [h] | [enter] | [enter] |
